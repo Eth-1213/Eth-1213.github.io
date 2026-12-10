@@ -86,8 +86,6 @@ h1 { font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-bottom: clamp(
 .squelette { background: var(--gris); border-radius: 28px; min-height: 190px; animation: pouls 1.2s ease-in-out infinite; }
 @keyframes pouls { 50% { opacity: .5; } }
 
-.pied { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 14px; }
-
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -108,9 +106,6 @@ h1 { font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-bottom: clamp(
   </div>
   <div class="vide" id="vide"><b id="vide-titre"></b><p id="vide-texte" class="sous"></p></div>
 
-  <footer class="pied">
-    <a class="gros" href="https://github.com/Eth-1213" target="_blank" rel="noopener">Mon profil GitHub</a>
-  </footer>
 </main>
 
 <script>
@@ -172,7 +167,7 @@ h1 { font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-bottom: clamp(
     afficher();
   }).catch(() => {
     $('grille').innerHTML = ''; $('grille').setAttribute('aria-busy', 'false');
-    message(['Oups, impossible de charger les projets', 'Vérifie ta connexion Internet, puis réessaie. Tu peux aussi aller directement sur mon profil GitHub.']);
+    message(['Oups, impossible de charger les projets', 'Vérifie ta connexion Internet, puis réessaie.']);
   });
 })();
 </script>
