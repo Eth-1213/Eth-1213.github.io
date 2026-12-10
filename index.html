@@ -67,12 +67,17 @@ h1 { color: #fff; font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-b
 
 /* Cartes */
 .grille { width: min(960px, 100%); display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
-.carte { background: var(--fond); color: var(--encre); border-radius: 28px; padding: 22px; min-height: 140px; display: flex; flex-direction: column; justify-content: flex-start; gap: 14px; text-align: left; transition: translate .35s var(--ressort), rotate .35s var(--ressort), scale .2s var(--ressort); animation: entree .55s var(--ressort) both; animation-delay: calc(var(--i, 0) * 55ms); }
+.carte { background: var(--fond); color: var(--encre); border-radius: 28px; padding: 22px; min-height: 170px; display: flex; flex-direction: column; justify-content: flex-start; gap: 14px; text-align: left; transition: translate .35s var(--ressort), rotate .35s var(--ressort), scale .2s var(--ressort); animation: entree .55s var(--ressort) both; animation-delay: calc(var(--i, 0) * 55ms); }
 .carte:hover { translate: 0 -5px; rotate: -.8deg; }
-.carte:active { scale: .95; }
 @keyframes entree { from { opacity: 0; translate: 0 26px; scale: .92; } to { opacity: 1; translate: 0 0; scale: 1; } }
 .carte b { display: block; font-size: 26px; font-weight: 900; font-stretch: 120%; line-height: 1; overflow-wrap: anywhere; }
 .carte p { font-size: 15px; opacity: .8; margin-top: 10px; line-height: 1.3; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.actions a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 999px; font-size: 15px; font-weight: 850; font-stretch: 108%; background: color-mix(in srgb, var(--encre) 16%, transparent); transition: scale .2s var(--ressort); }
+.actions a:hover { background: color-mix(in srgb, var(--encre) 26%, transparent); }
+.actions a:active { scale: .92; }
+.actions a.fort { background: var(--noir); color: var(--creme); }
 
 /* Chargement et messages */
 .vide { width: min(960px, 100%); text-align: center; padding: 30px 20px; background: var(--gris); border-radius: 28px; display: none; flex-direction: column; gap: 14px; align-items: center; }
@@ -117,7 +122,7 @@ h1 { color: #fff; font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-b
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 
   async function charger() {
-    const cle = 'hub-depots-v1';
+    const cle = 'hub-depots-v2';
     try {
       const c = JSON.parse(sessionStorage.getItem(cle) || 'null');
       if (c && Date.now() - c.t < 10 * 60e3) return c.d;
@@ -126,7 +131,16 @@ h1 { color: #fff; font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-b
     if (!r.ok) throw new Error(r.status);
     const d = (await r.json())
       .filter(x => !x.fork && !x.archived && x.name.toLowerCase() !== MOI)
-      .map(x => ({ nom: x.name, desc: x.description, lang: x.language, etoiles: x.stargazers_count, url: x.homepage || x.html_url, repo: x.html_url, maj: x.pushed_at }));
+      .map(x => ({ nom: x.name, desc: x.description, repo: x.html_url, apercu: x.homepage || '', dl: '' }));
+    await Promise.all(d.map(async x => {
+      try {
+        const rr = await fetch(`https://api.github.com/repos/${USER}/${x.nom}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } });
+        if (!rr.ok) return;
+        const as = (await rr.json()).assets || [];
+        const f = ['.exe', '.msi', '.zip'].map(e => as.find(a => a.name.toLowerCase().endsWith(e))).find(Boolean);
+        if (f) x.dl = f.browser_download_url;
+      } catch {}
+    }));
     try { sessionStorage.setItem(cle, JSON.stringify({ t: Date.now(), d })); } catch {}
     return d;
   }
@@ -142,9 +156,14 @@ h1 { color: #fff; font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-b
     }[etat.tri]);
 
     $('grille').innerHTML = l.map((d, i) => `
-      <a class="carte c-${COULEURS[etat.depots.indexOf(d) % COULEURS.length]}" style="--i:${Math.min(i, 12)}" href="${esc(d.url)}" target="_blank" rel="noopener">
+      <div class="carte c-${COULEURS[etat.depots.indexOf(d) % COULEURS.length]}" style="--i:${Math.min(i, 12)}">
         <div><b>${esc(d.nom)}</b><p>${esc(d.desc || 'Pas encore de description.')}</p></div>
-      </a>`).join('');
+        <div class="actions">
+          ${d.dl ? `<a class="fort" href="${esc(d.dl)}">Télécharger</a>` : ''}
+          ${d.apercu ? `<a href="${esc(d.apercu)}" target="_blank" rel="noopener">Aperçu</a>` : ''}
+          <a href="${esc(d.repo)}" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>`).join('');
     $('grille').setAttribute('aria-busy', 'false');
     $('compte').textContent = etat.depots.length ? `${l.length} projet${l.length > 1 ? 's' : ''}` : '';
     message(l.length || !etat.depots.length ? null : ['Rien trouvé', 'Essaie un autre mot ou un autre langage.']);
