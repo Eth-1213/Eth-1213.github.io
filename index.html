@@ -101,7 +101,6 @@ h1 { font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-bottom: clamp(
   <div class="outils">
     <input class="champ" id="recherche" type="search" placeholder="Chercher un projet…" aria-label="Chercher un projet" autocomplete="off" />
   </div>
-  <div class="onglets" id="langues" role="group" aria-label="Filtrer par langage" hidden></div>
   <p class="compte" id="compte" aria-live="polite"></p>
 
   <div class="grille" id="grille" aria-busy="true">
@@ -120,7 +119,7 @@ h1 { font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-bottom: clamp(
   const MOI = USER.toLowerCase() + '.github.io';
   const COULEURS = ['rose', 'citron', 'ciel', 'orange', 'vert', 'violet', 'jaune', 'bleu'];
   const $ = id => document.getElementById(id);
-  const etat = { depots: [], tri: 'nom', langue: '', q: '' };
+  const etat = { depots: [], tri: 'nom', q: '' };
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
   const date = iso => new Date(iso).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' });
@@ -143,7 +142,6 @@ h1 { font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-bottom: clamp(
   function afficher() {
     const q = etat.q.trim().toLowerCase();
     let l = etat.depots.filter(d =>
-      (!etat.langue || d.lang === etat.langue) &&
       (!q || (d.nom + ' ' + (d.desc || '') + ' ' + (d.lang || '')).toLowerCase().includes(q)));
     l.sort({
       recent: (a, b) => b.maj.localeCompare(a.maj),
@@ -166,25 +164,12 @@ h1 { font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-bottom: clamp(
     if (m) { $('vide-titre').textContent = m[0]; $('vide-texte').textContent = m[1]; }
   }
 
-  function langues() {
-    const ls = [...new Set(etat.depots.map(d => d.lang).filter(Boolean))].sort();
-    const bloc = $('langues');
-    bloc.hidden = ls.length < 2;
-    bloc.innerHTML = ['', ...ls].map(l => `<button type="button" data-l="${esc(l)}" aria-pressed="${l === etat.langue}">${l ? esc(l) : 'Tous'}</button>`).join('');
-  }
-
   $('recherche').addEventListener('input', e => { etat.q = e.target.value; afficher(); });
-  $('langues').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    etat.langue = b.dataset.l;
-    $('langues').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    afficher();
-  });
 
   charger().then(d => {
     etat.depots = d;
     if (!d.length) { $('grille').innerHTML = ''; $('grille').setAttribute('aria-busy', 'false'); return message(['Bientôt des projets', 'Il n\'y a rien de public pour l\'instant.']); }
-    langues(); afficher();
+    afficher();
   }).catch(() => {
     $('grille').innerHTML = ''; $('grille').setAttribute('aria-busy', 'false');
     message(['Oups, impossible de charger les projets', 'Vérifie ta connexion Internet, puis réessaie. Tu peux aussi aller directement sur mon profil GitHub.']);
