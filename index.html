@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>En développement — Hub d'Ethan</title>
+<meta name="description" content="Le hub des projets d'Ethan arrive. Page en cours de développement." />
+<meta name="theme-color" content="#121016" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23121016'/%3E%3Ccircle cx='50' cy='54' r='26' fill='%23d4ff3a'/%3E%3Crect x='26' y='24' width='48' height='14' rx='7' fill='%232b3a8f'/%3E%3C/svg%3E" />
+<style>
+  @font-face {
+    font-family: "Roboto Flex";
+    src: url("polices/roboto-flex.woff2") format("woff2-variations"),
+         url("polices/roboto-flex.woff2") format("woff2");
+    font-weight: 100 1000;
+    font-stretch: 25% 151%;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --noir: #121016;
+    --creme: #fff6e9;
+    --rose: #ff3d8b;
+    --citron: #d4ff3a;
+    --ciel: #52d6ff;
+    --gris: #2a2733;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { min-height: 100%; }
+
+  body {
+    margin: 0;
+    padding: 40px 20px 56px;
+    background:
+      radial-gradient(120% 80% at 50% -10%, rgba(82, 214, 255, .16), transparent 60%),
+      radial-gradient(90% 60% at 90% 110%, rgba(255, 61, 139, .18), transparent 60%),
+      var(--noir);
+    color: var(--creme);
+    font-family: "Roboto Flex", system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    text-align: center;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--citron);
+    color: var(--noir);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 9px 16px;
+    border-radius: 999px;
+  }
+
+  .badge .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--noir);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.75); } }
+
+  h1 {
+    font-variation-settings: "wght" 850, "wdth" 34, "opsz" 144;
+    font-weight: 850;
+    font-stretch: 34%;
+    font-size: clamp(56px, 15vw, 150px);
+    line-height: .95;
+    letter-spacing: -0.02em;
+    margin: 26px 0 0;
+    transform: scaleY(1.42);
+    transform-origin: center top;
+    color: var(--creme);
+  }
+
+  .wrap { width: 100%; max-width: 760px; }
+
+  p.lead {
+    margin: 30px auto 0;
+    max-width: 44ch;
+    font-size: 17px;
+    line-height: 1.5;
+    color: rgba(255, 246, 233, .78);
+  }
+
+  .sticker {
+    width: clamp(160px, 42vw, 240px);
+    height: auto;
+    margin: 26px auto 0;
+    display: block;
+    filter: drop-shadow(0 18px 34px rgba(0, 0, 0, .45));
+    animation: bob 2.4s ease-in-out infinite;
+  }
+
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  .bar {
+    margin: 30px auto 0;
+    width: min(320px, 80%);
+    height: 12px;
+    border-radius: 999px;
+    background: var(--gris);
+    overflow: hidden;
+  }
+
+  .bar span {
+    display: block;
+    height: 100%;
+    width: 62%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--citron), var(--ciel));
+  }
+
+  .note {
+    margin: 14px 0 0;
+    font-size: 13px;
+    letter-spacing: .04em;
+    color: rgba(255, 246, 233, .55);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 34px;
+  }
+
+  .links a {
+    color: var(--creme);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    background: var(--gris);
+    border: 1px solid rgba(255, 246, 233, .12);
+  }
+
+  .links a:hover { background: var(--rose); border-color: var(--rose); color: #fff; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sticker, .badge .dot { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge"><span class="dot"></span>En développement</span>
+
+    <h1>ÇA ARRIVE</h1>
+
+    <p class="lead">Je construis le hub de mes projets : jeux, expériences et outils, réunis au même endroit. Reviens dans quelques jours.</p>
+
+    <img class="sticker" src="assets/twin-code.webp" alt="Twin, l'assistant d'Ethan, en train de coder" width="512" height="512" />
+
+    <div class="bar" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Avancement"><span></span></div>
+    <p class="note">62 % — assemblage des pages</p>
+
+    <nav class="links">
+      <a href="https://github.com/Eth-1213">GitHub</a>
+      <a href="https://github.com/Eth-1213/download-store-releases">Download Store</a>
+      <a href="https://github.com/Eth-1213/la-guerre-des-t-tes-open-source">La guerre des têtes</a>
+    </nav>
+  </div>
+</body>
+</html>
