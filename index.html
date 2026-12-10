@@ -86,13 +86,6 @@
 
   .wrap { width: 100%; max-width: 760px; }
 
-  p.lead {
-    margin: 30px auto 0;
-    max-width: 44ch;
-    font-size: 17px;
-    line-height: 1.5;
-    color: rgba(255, 246, 233, .78);
-  }
 
   .sticker {
     width: clamp(160px, 42vw, 240px);
@@ -105,50 +98,11 @@
 
   @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
-  .bar {
-    margin: 30px auto 0;
-    width: min(320px, 80%);
-    height: 12px;
-    border-radius: 999px;
-    background: var(--gris);
-    overflow: hidden;
-  }
 
-  .bar span {
-    display: block;
-    height: 100%;
-    width: 62%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--citron), var(--ciel));
-  }
 
-  .note {
-    margin: 14px 0 0;
-    font-size: 13px;
-    letter-spacing: .04em;
-    color: rgba(255, 246, 233, .55);
-  }
 
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
-    margin-top: 34px;
-  }
 
-  .links a {
-    color: var(--creme);
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 14px;
-    padding: 11px 18px;
-    border-radius: 999px;
-    background: var(--gris);
-    border: 1px solid rgba(255, 246, 233, .12);
-  }
 
-  .links a:hover { background: var(--rose); border-color: var(--rose); color: #fff; }
 
   @media (prefers-reduced-motion: reduce) {
     .sticker, .badge .dot { animation: none; }
@@ -161,18 +115,7 @@
 
     <h1>ÇA ARRIVE</h1>
 
-    <p class="lead">Je construis le hub de mes projets : jeux, expériences et outils, réunis au même endroit. Reviens dans quelques jours.</p>
-
     <img class="sticker" src="assets/twin-code.webp" alt="Twin, l'assistant d'Ethan, en train de coder" width="512" height="512" />
-
-    <div class="bar" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Avancement"><span></span></div>
-    <p class="note">62 % — assemblage des pages</p>
-
-    <nav class="links">
-      <a href="https://github.com/Eth-1213">GitHub</a>
-      <a href="https://github.com/Eth-1213/download-store-releases">Download Store</a>
-      <a href="https://github.com/Eth-1213/la-guerre-des-t-tes-open-source">La guerre des têtes</a>
-    </nav>
   </div>
 </body>
 </html>
