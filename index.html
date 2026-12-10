@@ -100,11 +100,6 @@ h1 { font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-bottom: clamp(
 
   <div class="outils">
     <input class="champ" id="recherche" type="search" placeholder="Chercher un projet…" aria-label="Chercher un projet" autocomplete="off" />
-    <div class="onglets" id="tri" role="group" aria-label="Trier">
-      <button type="button" data-tri="recent" aria-pressed="true">Récents</button>
-      <button type="button" data-tri="etoiles" aria-pressed="false">Étoiles</button>
-      <button type="button" data-tri="nom" aria-pressed="false">A → Z</button>
-    </div>
   </div>
   <div class="onglets" id="langues" role="group" aria-label="Filtrer par langage" hidden></div>
   <p class="compte" id="compte" aria-live="polite"></p>
@@ -125,7 +120,7 @@ h1 { font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-bottom: clamp(
   const MOI = USER.toLowerCase() + '.github.io';
   const COULEURS = ['rose', 'citron', 'ciel', 'orange', 'vert', 'violet', 'jaune', 'bleu'];
   const $ = id => document.getElementById(id);
-  const etat = { depots: [], tri: 'recent', langue: '', q: '' };
+  const etat = { depots: [], tri: 'nom', langue: '', q: '' };
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
   const date = iso => new Date(iso).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' });
@@ -179,12 +174,6 @@ h1 { font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-bottom: clamp(
   }
 
   $('recherche').addEventListener('input', e => { etat.q = e.target.value; afficher(); });
-  $('tri').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    etat.tri = b.dataset.tri;
-    $('tri').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    afficher();
-  });
   $('langues').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     etat.langue = b.dataset.l;
