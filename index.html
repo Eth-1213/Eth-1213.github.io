@@ -3,116 +3,208 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>En développement — Hub d'Ethan</title>
-<meta name="description" content="Le hub des projets d'Ethan arrive. Page en cours de développement." />
-<meta name="theme-color" content="#000000" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23121016'/%3E%3Ccircle cx='50' cy='54' r='26' fill='%23d4ff3a'/%3E%3Crect x='26' y='24' width='48' height='14' rx='7' fill='%232b3a8f'/%3E%3C/svg%3E" />
+<title>Hub d'Ethan — mes projets GitHub</title>
+<meta name="description" content="Tous les projets GitHub publics d'Ethan, au même endroit." />
+<meta name="theme-color" content="#121016" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='23' fill='%23d4ff3a'/%3E%3Cpath d='M36 32 20 50l16 18M64 32l16 18-16 18' fill='none' stroke='%23121016' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <style>
-  @font-face {
-    font-family: "Roboto Flex";
-    src: url("polices/roboto-flex.woff2") format("woff2-variations"),
-         url("polices/roboto-flex.woff2") format("woff2");
-    font-weight: 100 1000;
-    font-stretch: 25% 151%;
-    font-style: normal;
-    font-display: swap;
-  }
+/* Police Roboto Flex (variable), nommée PopFlex comme dans le guide du style pop */
+@font-face {
+  font-family: 'PopFlex';
+  src: url("polices/roboto-flex.woff2") format("woff2-variations"),
+       url("polices/roboto-flex.woff2") format("woff2");
+  font-weight: 100 1000; font-stretch: 25% 151%; font-style: normal; font-display: block;
+}
+:root { --police: 'PopFlex', 'Roboto', system-ui, sans-serif; }
+html, body, button, input { font-family: var(--police); }
+body { font-weight: 600; }
+h1, h2, .titre { font-weight: 900; font-stretch: 125%; font-variation-settings: "wght" 900, "wdth" 125, "opsz" 144; letter-spacing: -.02em; line-height: .95; }
+button, .gros, .pilule { font-weight: 850; font-stretch: 108%; font-variation-settings: "wght" 850, "wdth" 108, "opsz" 24; }
+.etire { display: block; font-variation-settings: "wght" 850, "wdth" 34, "opsz" 144; transform: scaleY(1.42); transform-origin: center top; }
 
-  :root {
-    --noir: #121016;
-    --creme: #fff6e9;
-    --rose: #ff3d8b;
-    --citron: #d4ff3a;
-    --ciel: #52d6ff;
-    --gris: #2a2733;
-  }
+:root {
+  --noir: #121016; --gris: #26222e; --gris-survol: #38323f; --creme: #fff6e9;
+  --rose: #ff3d8b; --citron: #d4ff3a; --bleu: #3b4bff; --orange: #ff6a2b;
+  --vert: #18e08a; --jaune: #ffc81f; --ciel: #52d6ff;
+  --violet: #7d33f5; --rouge: #d9143a;
+  --fond: var(--noir); --encre: var(--creme);
+  --ressort: cubic-bezier(.3, 1.7, .5, 1);
+  color-scheme: dark;
+}
+.c-rose { --fond: var(--rose); --encre: var(--noir); }
+.c-citron { --fond: var(--citron); --encre: var(--noir); }
+.c-orange { --fond: var(--orange); --encre: var(--noir); }
+.c-vert { --fond: var(--vert); --encre: var(--noir); }
+.c-jaune { --fond: var(--jaune); --encre: var(--noir); }
+.c-ciel { --fond: var(--ciel); --encre: var(--noir); }
+.c-bleu { --fond: var(--bleu); --encre: #fff; }
+.c-violet { --fond: var(--violet); --encre: #fff; }
 
-  * { box-sizing: border-box; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--noir); color: var(--creme); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--citron); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
 
-  html, body { min-height: 100%; }
+.page { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 36px 20px 48px; }
+.entete { width: min(960px, 100%); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+.badge { display: inline-flex; align-items: center; gap: 8px; background: var(--citron); color: var(--noir); font-weight: 850; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; padding: 9px 16px; border-radius: 999px; }
+.badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--noir); }
+h1 { font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-bottom: clamp(18px, 4vw, 40px); }
+.sous { opacity: .7; font-size: 17px; }
+.sticker { width: clamp(110px, 26vw, 150px); height: auto; filter: drop-shadow(0 14px 26px rgba(0,0,0,.5)); animation: bob 2.4s ease-in-out infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 
-  body {
-    margin: 0;
-    padding: 40px 20px 56px;
-    background: #000000;
-    color: var(--creme);
-    font-family: "Roboto Flex", system-ui, -apple-system, "Segoe UI", sans-serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 100dvh;
-    text-align: center;
-    -webkit-font-smoothing: antialiased;
-  }
+/* Barre d'outils */
+.outils { width: min(960px, 100%); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
+.champ { flex: 1 1 240px; max-width: 420px; background: var(--gris); border: 3px solid transparent; border-radius: 999px; padding: 12px 22px; font-size: 19px; font-weight: 800; color: var(--creme); min-height: 48px; }
+.champ:focus { outline: none; border-color: var(--citron); }
+.champ::placeholder { color: #6d6577; }
+.onglets { display: inline-flex; flex-wrap: wrap; justify-content: center; padding: 4px; border-radius: 26px; background: color-mix(in srgb, var(--creme) 13%, transparent); gap: 2px; }
+.onglets button { min-height: 44px; padding: 0 18px; border-radius: 99px; font-weight: 750; transition: scale .2s var(--ressort); }
+.onglets button:active { scale: .92; }
+.onglets button[aria-pressed="true"] { background: var(--citron); color: var(--noir); font-weight: 850; }
+.compte { opacity: .7; font-size: 15px; width: min(960px, 100%); text-align: center; min-height: 1.4em; }
 
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--citron);
-    color: var(--noir);
-    font-weight: 800;
-    font-size: 12px;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    padding: 9px 16px;
-    border-radius: 999px;
-  }
+/* Cartes */
+.grille { width: min(960px, 100%); display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.carte { background: var(--fond); color: var(--encre); border-radius: 28px; padding: 22px; min-height: 190px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; text-align: left; transition: translate .35s var(--ressort), rotate .35s var(--ressort), scale .2s var(--ressort); animation: entree .55s var(--ressort) both; animation-delay: calc(var(--i, 0) * 55ms); }
+.carte:hover { translate: 0 -5px; rotate: -.8deg; }
+.carte:active { scale: .95; }
+@keyframes entree { from { opacity: 0; translate: 0 26px; scale: .92; } to { opacity: 1; translate: 0 0; scale: 1; } }
+.carte b { display: block; font-size: 26px; font-weight: 900; font-stretch: 120%; line-height: 1; overflow-wrap: anywhere; }
+.carte p { font-size: 15px; opacity: .8; margin-top: 10px; line-height: 1.3; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 800; }
+.meta span { background: color-mix(in srgb, var(--encre) 16%, transparent); padding: 5px 11px; border-radius: 999px; }
 
-  .badge .dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: var(--noir);
-    animation: pulse 1.6s ease-in-out infinite;
-  }
+/* Chargement et messages */
+.vide { width: min(960px, 100%); text-align: center; padding: 30px 20px; background: var(--gris); border-radius: 28px; display: none; flex-direction: column; gap: 14px; align-items: center; }
+.vide.on { display: flex; }
+.vide b { font-size: 24px; font-weight: 900; font-stretch: 120%; }
+.gros { background: var(--citron); color: var(--noir); padding: 15px 30px; border-radius: 999px; font-size: 20px; font-weight: 900; transition: scale .2s var(--ressort); display: inline-block; }
+.gros:hover { filter: brightness(1.06); }
+.gros:active { scale: .92; }
+.squelette { background: var(--gris); border-radius: 28px; min-height: 190px; animation: pouls 1.2s ease-in-out infinite; }
+@keyframes pouls { 50% { opacity: .5; } }
 
-  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.75); } }
+.pied { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 14px; }
 
-  h1 {
-    font-variation-settings: "wght" 850, "wdth" 34, "opsz" 144;
-    font-weight: 850;
-    font-stretch: 34%;
-    font-size: clamp(56px, 15vw, 150px);
-    line-height: .95;
-    letter-spacing: -0.02em;
-    margin: 26px 0 0;
-    transform: scaleY(1.42);
-    transform-origin: center top;
-    color: var(--creme);
-  }
-
-  .wrap { width: 100%; max-width: 760px; }
-
-
-  .sticker {
-    width: clamp(160px, 42vw, 240px);
-    height: auto;
-    margin: 26px auto 0;
-    display: block;
-    filter: drop-shadow(0 18px 34px rgba(0, 0, 0, .45));
-    animation: bob 2.4s ease-in-out infinite;
-  }
-
-  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-
-
-
-
-
-
-
-  @media (prefers-reduced-motion: reduce) {
-    .sticker, .badge .dot { animation: none; }
-  }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <span class="badge"><span class="dot"></span>En développement</span>
+<main class="page">
+  <header class="entete">
+    <span class="badge"><i></i>Hub d'Ethan</span>
+    <h1 class="etire titre">MES PROJETS</h1>
+    <p class="sous">Tous mes dépôts GitHub publics, au même endroit.</p>
+    <img class="sticker" src="assets/twin-code.webp" alt="Twin, l'assistant d'Ethan, en train de coder" width="150" height="150" />
+  </header>
 
-    <h1>ÇA ARRIVE</h1>
-
-    <img class="sticker" src="assets/twin-code.webp" alt="Twin, l'assistant d'Ethan, en train de coder" width="512" height="512" />
+  <div class="outils">
+    <input class="champ" id="recherche" type="search" placeholder="Chercher un projet…" aria-label="Chercher un projet" autocomplete="off" />
+    <div class="onglets" id="tri" role="group" aria-label="Trier">
+      <button type="button" data-tri="recent" aria-pressed="true">Récents</button>
+      <button type="button" data-tri="etoiles" aria-pressed="false">Étoiles</button>
+      <button type="button" data-tri="nom" aria-pressed="false">A → Z</button>
+    </div>
   </div>
+  <div class="onglets" id="langues" role="group" aria-label="Filtrer par langage" hidden></div>
+  <p class="compte" id="compte" aria-live="polite"></p>
+
+  <div class="grille" id="grille" aria-busy="true">
+    <div class="squelette"></div><div class="squelette"></div><div class="squelette"></div>
+  </div>
+  <div class="vide" id="vide"><b id="vide-titre"></b><p id="vide-texte" class="sous"></p></div>
+
+  <footer class="pied">
+    <a class="gros" href="https://github.com/Eth-1213" target="_blank" rel="noopener">Mon profil GitHub</a>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const USER = 'Eth-1213';
+  const MOI = USER.toLowerCase() + '.github.io';
+  const COULEURS = ['rose', 'citron', 'ciel', 'orange', 'vert', 'violet', 'jaune', 'bleu'];
+  const $ = id => document.getElementById(id);
+  const etat = { depots: [], tri: 'recent', langue: '', q: '' };
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const date = iso => new Date(iso).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' });
+
+  async function charger() {
+    const cle = 'hub-depots-v1';
+    try {
+      const c = JSON.parse(sessionStorage.getItem(cle) || 'null');
+      if (c && Date.now() - c.t < 10 * 60e3) return c.d;
+    } catch {}
+    const r = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`, { headers: { Accept: 'application/vnd.github+json' } });
+    if (!r.ok) throw new Error(r.status);
+    const d = (await r.json())
+      .filter(x => !x.fork && !x.archived && x.name.toLowerCase() !== MOI)
+      .map(x => ({ nom: x.name, desc: x.description, lang: x.language, etoiles: x.stargazers_count, url: x.homepage || x.html_url, repo: x.html_url, maj: x.pushed_at }));
+    try { sessionStorage.setItem(cle, JSON.stringify({ t: Date.now(), d })); } catch {}
+    return d;
+  }
+
+  function afficher() {
+    const q = etat.q.trim().toLowerCase();
+    let l = etat.depots.filter(d =>
+      (!etat.langue || d.lang === etat.langue) &&
+      (!q || (d.nom + ' ' + (d.desc || '') + ' ' + (d.lang || '')).toLowerCase().includes(q)));
+    l.sort({
+      recent: (a, b) => b.maj.localeCompare(a.maj),
+      etoiles: (a, b) => b.etoiles - a.etoiles || b.maj.localeCompare(a.maj),
+      nom: (a, b) => a.nom.localeCompare(b.nom, 'fr')
+    }[etat.tri]);
+
+    $('grille').innerHTML = l.map((d, i) => `
+      <a class="carte c-${COULEURS[etat.depots.indexOf(d) % COULEURS.length]}" style="--i:${Math.min(i, 12)}" href="${esc(d.url)}" target="_blank" rel="noopener">
+        <div><b>${esc(d.nom)}</b><p>${esc(d.desc || 'Pas encore de description.')}</p></div>
+        <div class="meta">${d.lang ? `<span>${esc(d.lang)}</span>` : ''}${d.etoiles ? `<span>★ ${d.etoiles}</span>` : ''}<span>${date(d.maj)}</span></div>
+      </a>`).join('');
+    $('grille').setAttribute('aria-busy', 'false');
+    $('compte').textContent = etat.depots.length ? `${l.length} projet${l.length > 1 ? 's' : ''}` : '';
+    message(l.length || !etat.depots.length ? null : ['Rien trouvé', 'Essaie un autre mot ou un autre langage.']);
+  }
+
+  function message(m) {
+    $('vide').classList.toggle('on', !!m);
+    if (m) { $('vide-titre').textContent = m[0]; $('vide-texte').textContent = m[1]; }
+  }
+
+  function langues() {
+    const ls = [...new Set(etat.depots.map(d => d.lang).filter(Boolean))].sort();
+    const bloc = $('langues');
+    bloc.hidden = ls.length < 2;
+    bloc.innerHTML = ['', ...ls].map(l => `<button type="button" data-l="${esc(l)}" aria-pressed="${l === etat.langue}">${l ? esc(l) : 'Tous'}</button>`).join('');
+  }
+
+  $('recherche').addEventListener('input', e => { etat.q = e.target.value; afficher(); });
+  $('tri').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    etat.tri = b.dataset.tri;
+    $('tri').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    afficher();
+  });
+  $('langues').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    etat.langue = b.dataset.l;
+    $('langues').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    afficher();
+  });
+
+  charger().then(d => {
+    etat.depots = d;
+    if (!d.length) { $('grille').innerHTML = ''; $('grille').setAttribute('aria-busy', 'false'); return message(['Bientôt des projets', 'Il n\'y a rien de public pour l\'instant.']); }
+    langues(); afficher();
+  }).catch(() => {
+    $('grille').innerHTML = ''; $('grille').setAttribute('aria-busy', 'false');
+    message(['Oups, impossible de charger les projets', 'Vérifie ta connexion Internet, puis réessaie. Tu peux aussi aller directement sur mon profil GitHub.']);
+  });
+})();
+</script>
 </body>
 </html>
