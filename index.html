@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Hub d'Ethan — mes projets GitHub</title>
 <meta name="description" content="Tous les projets GitHub publics d'Ethan, au même endroit." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Hub d'Ethan" />
+<meta property="og:title" content="Hub d'Ethan — mes projets GitHub" />
+<meta property="og:description" content="Tous les projets GitHub publics d'Ethan, au même endroit." />
+<meta property="og:url" content="https://eth-1213.github.io/" />
+<meta property="og:image" content="https://eth-1213.github.io/assets/stickers/cartes-projets.png" />
+<meta property="og:image:alt" content="Trois cartes de projets colorées" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Hub d'Ethan — mes projets GitHub" />
+<meta name="twitter:description" content="Tous les projets GitHub publics d'Ethan, au même endroit." />
+<meta name="twitter:image" content="https://eth-1213.github.io/assets/stickers/cartes-projets.png" />
 <meta name="theme-color" content="#121016" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='23' fill='%23d4ff3a'/%3E%3Cpath d='M36 32 20 50l16 18M64 32l16 18-16 18' fill='none' stroke='%23121016' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <style>
@@ -133,7 +144,16 @@ h1 { color: #fff; font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-b
     const noms = new Set(tous.map(x => x.name));
     const d = tous
       .filter(x => !x.fork && !x.archived && !MASQUES.includes(x.name.toLowerCase()))
-      .map(x => ({ nom: x.name, desc: x.description, repo: x.html_url, apercu: x.homepage || '', dl: '' }));
+      .map(x => ({
+        nom: x.name,
+        desc: x.description,
+        repo: x.html_url,
+        apercu: x.homepage || '',
+        maj: x.pushed_at || x.updated_at || '',
+        etoiles: x.stargazers_count || 0,
+        lang: x.language || '',
+        dl: ''
+      }));
     const release = async depot => {
       const rr = await fetch(`https://api.github.com/repos/${USER}/${depot}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } });
       if (!rr.ok) return '';
