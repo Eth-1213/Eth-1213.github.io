@@ -122,23 +122,29 @@ h1 { color: #fff; font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-b
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 
   async function charger() {
-    const cle = 'hub-depots-v2';
+    const cle = 'hub-depots-v3';
     try {
       const c = JSON.parse(sessionStorage.getItem(cle) || 'null');
       if (c && Date.now() - c.t < 10 * 60e3) return c.d;
     } catch {}
     const r = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`, { headers: { Accept: 'application/vnd.github+json' } });
     if (!r.ok) throw new Error(r.status);
-    const d = (await r.json())
+    const tous = await r.json();
+    const noms = new Set(tous.map(x => x.name));
+    const d = tous
       .filter(x => !x.fork && !x.archived && !MASQUES.includes(x.name.toLowerCase()))
       .map(x => ({ nom: x.name, desc: x.description, repo: x.html_url, apercu: x.homepage || '', dl: '' }));
+    const release = async depot => {
+      const rr = await fetch(`https://api.github.com/repos/${USER}/${depot}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } });
+      if (!rr.ok) return '';
+      const as = (await rr.json()).assets || [];
+      const f = ['.exe', '.msi', '.zip'].map(e => as.find(a => a.name.toLowerCase().endsWith(e))).find(Boolean);
+      return f ? f.browser_download_url : '';
+    };
     await Promise.all(d.map(async x => {
       try {
-        const rr = await fetch(`https://api.github.com/repos/${USER}/${x.nom}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } });
-        if (!rr.ok) return;
-        const as = (await rr.json()).assets || [];
-        const f = ['.exe', '.msi', '.zip'].map(e => as.find(a => a.name.toLowerCase().endsWith(e))).find(Boolean);
-        if (f) x.dl = f.browser_download_url;
+        x.dl = await release(x.nom);
+        if (!x.dl && noms.has(x.nom + '-releases')) x.dl = await release(x.nom + '-releases');
       } catch {}
     }));
     try { sessionStorage.setItem(cle, JSON.stringify({ t: Date.now(), d })); } catch {}
