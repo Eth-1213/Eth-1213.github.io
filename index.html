@@ -114,7 +114,7 @@ h1 { color: #fff; font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-b
 <script>
 (() => {
   const USER = 'Eth-1213';
-  const MOI = USER.toLowerCase() + '.github.io';
+  const MASQUES = [USER.toLowerCase() + '.github.io', 'jeux-releases'];
   const COULEURS = ['rose', 'citron', 'ciel', 'orange', 'vert', 'violet', 'jaune', 'bleu'];
   const $ = id => document.getElementById(id);
   const etat = { depots: [], tri: 'nom', q: '' };
@@ -130,7 +130,7 @@ h1 { color: #fff; font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-b
     const r = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`, { headers: { Accept: 'application/vnd.github+json' } });
     if (!r.ok) throw new Error(r.status);
     const d = (await r.json())
-      .filter(x => !x.fork && !x.archived && x.name.toLowerCase() !== MOI)
+      .filter(x => !x.fork && !x.archived && !MASQUES.includes(x.name.toLowerCase()))
       .map(x => ({ nom: x.name, desc: x.description, repo: x.html_url, apercu: x.homepage || '', dl: '' }));
     await Promise.all(d.map(async x => {
       try {
