@@ -126,6 +126,7 @@ h1 { color: #fff; font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-b
 (() => {
   const USER = 'Eth-1213';
   const MASQUES = [USER.toLowerCase() + '.github.io', 'jeux-releases'];
+  const DL_SEUL = ['downloadstore-releases', 'smallchat-releases'];
   const COULEURS = ['rose', 'citron', 'ciel', 'orange', 'vert', 'violet', 'jaune', 'bleu'];
   const EXTRA = [{
     nom: 'gabriel-island',
@@ -206,8 +207,8 @@ h1 { color: #fff; font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-b
         <div><b>${esc(d.nom)}</b><p>${esc(d.desc || 'Pas encore de description.')}</p></div>
         <div class="actions">
           ${d.dl ? `<a class="fort" href="${esc(d.dl)}">Télécharger</a>` : ''}
-          ${d.apercu ? `<a href="${esc(d.apercu)}" target="_blank" rel="noopener">Aperçu</a>` : ''}
-          ${d.repo ? `<a href="${esc(d.repo)}" target="_blank" rel="noopener">GitHub</a>` : ''}
+          ${!DL_SEUL.includes(d.nom.toLowerCase()) && d.apercu ? `<a href="${esc(d.apercu)}" target="_blank" rel="noopener">Aperçu</a>` : ''}
+          ${!DL_SEUL.includes(d.nom.toLowerCase()) && d.repo ? `<a href="${esc(d.repo)}" target="_blank" rel="noopener">GitHub</a>` : ''}
         </div>
       </div>`).join('');
     $('grille').setAttribute('aria-busy', 'false');
