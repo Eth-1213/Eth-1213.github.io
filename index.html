@@ -127,13 +127,23 @@ h1 { color: #fff; font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-b
   const USER = 'Eth-1213';
   const MASQUES = [USER.toLowerCase() + '.github.io', 'jeux-releases'];
   const COULEURS = ['rose', 'citron', 'ciel', 'orange', 'vert', 'violet', 'jaune', 'bleu'];
+  const EXTRA = [{
+    nom: 'memory-hub',
+    desc: 'Memory Hub — quatre jeux pour entraîner la mémoire : grille, paires, Simon, symboles.',
+    repo: '',
+    apercu: 'https://memory-hub-1.vercel.app',
+    maj: '',
+    etoiles: 0,
+    lang: '',
+    dl: ''
+  }];
   const $ = id => document.getElementById(id);
   const etat = { depots: [], tri: 'nom', q: '' };
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 
   async function charger() {
-    const cle = 'hub-depots-v3';
+    const cle = 'hub-depots-v4';
     try {
       const c = JSON.parse(sessionStorage.getItem(cle) || 'null');
       if (c && Date.now() - c.t < 10 * 60e3) return c.d;
@@ -154,6 +164,7 @@ h1 { color: #fff; font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-b
         lang: x.language || '',
         dl: ''
       }));
+    d.unshift(...EXTRA);
     const release = async depot => {
       const rr = await fetch(`https://api.github.com/repos/${USER}/${depot}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } });
       if (!rr.ok) return '';
@@ -187,7 +198,7 @@ h1 { color: #fff; font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-b
         <div class="actions">
           ${d.dl ? `<a class="fort" href="${esc(d.dl)}">Télécharger</a>` : ''}
           ${d.apercu ? `<a href="${esc(d.apercu)}" target="_blank" rel="noopener">Aperçu</a>` : ''}
-          <a href="${esc(d.repo)}" target="_blank" rel="noopener">GitHub</a>
+          ${d.repo ? `<a href="${esc(d.repo)}" target="_blank" rel="noopener">GitHub</a>` : ''}
         </div>
       </div>`).join('');
     $('grille').setAttribute('aria-busy', 'false');
