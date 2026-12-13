@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Hub d'Ethan — mes projets GitHub</title>
-<meta name="description" content="Tous les projets GitHub publics d'Ethan, au même endroit." />
+<title>Hub d'Ethan â mes projets GitHub</title>
+<meta name="description" content="Tous les projets GitHub publics d'Ethan, au mÃªme endroit." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Hub d'Ethan" />
-<meta property="og:title" content="Hub d'Ethan — mes projets GitHub" />
-<meta property="og:description" content="Tous les projets GitHub publics d'Ethan, au même endroit." />
+<meta property="og:title" content="Hub d'Ethan â mes projets GitHub" />
+<meta property="og:description" content="Tous les projets GitHub publics d'Ethan, au mÃªme endroit." />
 <meta property="og:url" content="https://eth-1213.github.io/" />
 <meta property="og:image" content="https://eth-1213.github.io/assets/stickers/cartes-projets.png" />
-<meta property="og:image:alt" content="Trois cartes de projets colorées" />
+<meta property="og:image:alt" content="Trois cartes de projets colorÃ©es" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Hub d'Ethan — mes projets GitHub" />
-<meta name="twitter:description" content="Tous les projets GitHub publics d'Ethan, au même endroit." />
+<meta name="twitter:title" content="Hub d'Ethan â mes projets GitHub" />
+<meta name="twitter:description" content="Tous les projets GitHub publics d'Ethan, au mÃªme endroit." />
 <meta name="twitter:image" content="https://eth-1213.github.io/assets/stickers/cartes-projets.png" />
 <meta name="theme-color" content="#121016" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='23' fill='%23d4ff3a'/%3E%3Cpath d='M36 32 20 50l16 18M64 32l16 18-16 18' fill='none' stroke='%23121016' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <style>
-/* Police Roboto Flex (variable), nommée PopFlex comme dans le guide du style pop */
+/* Police Roboto Flex (variable), nommÃ©e PopFlex comme dans le guide du style pop */
 @font-face {
   font-family: 'PopFlex';
   src: url("polices/roboto-flex.woff2") format("woff2-variations"),
@@ -111,7 +111,7 @@ h1 { color: #fff; font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-b
   </header>
 
   <div class="outils">
-    <input class="champ" id="recherche" type="search" placeholder="Chercher un projet…" aria-label="Chercher un projet" autocomplete="off" />
+    <input class="champ" id="recherche" type="search" placeholder="Chercher un projetâ¦" aria-label="Chercher un projet" autocomplete="off" />
   </div>
   <p class="compte" id="compte" aria-live="polite"></p>
 
@@ -130,7 +130,7 @@ h1 { color: #fff; font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-b
   const COULEURS = ['rose', 'citron', 'ciel', 'orange', 'vert', 'violet', 'jaune', 'bleu'];
   const EXTRA = [{
     nom: 'gabriel-island',
-    desc: 'Gabriel Island (alpha) — jeu de plateforme avec un pingouin, de l\'argent, des glaçons et des bugs.',
+    desc: 'Gabriel Island (alpha) â jeu de plateforme avec un pingouin, de l\'argent, des glaÃ§ons et des bugs.',
     repo: '',
     apercu: 'https://gabriel-island.vercel.app',
     maj: '',
@@ -139,9 +139,18 @@ h1 { color: #fff; font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-b
     dl: ''
   }, {
     nom: 'penn-du',
-    desc: 'Penn-Du — jeu narratif au phare de Penn Du, en Finistère, novembre 1962.',
+    desc: 'Penn-Du â jeu narratif au phare de Penn Du, en FinistÃ¨re, novembre 1962.',
     repo: '',
     apercu: 'https://penn-du.vercel.app',
+    maj: '',
+    etoiles: 0,
+    lang: '',
+    dl: ''
+  }, {
+    nom: 'ink-slash',
+    desc: 'Ink Slash — jeu d\'arcade où l\'on tranche à coups de clic, pause avec Échap.',
+    repo: '',
+    apercu: 'https://ink-slash-2.vercel.app',
     maj: '',
     etoiles: 0,
     lang: '',
@@ -206,14 +215,14 @@ h1 { color: #fff; font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-b
       <div class="carte c-${COULEURS[etat.depots.indexOf(d) % COULEURS.length]}" style="--i:${Math.min(i, 12)}">
         <div><b>${esc(d.nom)}</b><p>${esc(d.desc || 'Pas encore de description.')}</p></div>
         <div class="actions">
-          ${d.dl ? `<a class="fort" href="${esc(d.dl)}">Télécharger</a>` : ''}
-          ${!DL_SEUL.includes(d.nom.toLowerCase()) && d.apercu ? `<a href="${esc(d.apercu)}" target="_blank" rel="noopener">Aperçu</a>` : ''}
+          ${d.dl ? `<a class="fort" href="${esc(d.dl)}">TÃ©lÃ©charger</a>` : ''}
+          ${!DL_SEUL.includes(d.nom.toLowerCase()) && d.apercu ? `<a href="${esc(d.apercu)}" target="_blank" rel="noopener">AperÃ§u</a>` : ''}
           ${!DL_SEUL.includes(d.nom.toLowerCase()) && d.repo ? `<a href="${esc(d.repo)}" target="_blank" rel="noopener">GitHub</a>` : ''}
         </div>
       </div>`).join('');
     $('grille').setAttribute('aria-busy', 'false');
     $('compte').textContent = etat.depots.length ? `${l.length} projet${l.length > 1 ? 's' : ''}` : '';
-    message(l.length || !etat.depots.length ? null : ['Rien trouvé', 'Essaie un autre mot ou un autre langage.']);
+    message(l.length || !etat.depots.length ? null : ['Rien trouvÃ©', 'Essaie un autre mot ou un autre langage.']);
   }
 
   function message(m) {
@@ -225,11 +234,11 @@ h1 { color: #fff; font-size: clamp(52px, 14vw, 128px); margin-top: 6px; margin-b
 
   charger().then(d => {
     etat.depots = d;
-    if (!d.length) { $('grille').innerHTML = ''; $('grille').setAttribute('aria-busy', 'false'); return message(['Bientôt des projets', 'Il n\'y a rien de public pour l\'instant.']); }
+    if (!d.length) { $('grille').innerHTML = ''; $('grille').setAttribute('aria-busy', 'false'); return message(['BientÃ´t des projets', 'Il n\'y a rien de public pour l\'instant.']); }
     afficher();
   }).catch(() => {
     $('grille').innerHTML = ''; $('grille').setAttribute('aria-busy', 'false');
-    message(['Oups, impossible de charger les projets', 'Vérifie ta connexion Internet, puis réessaie.']);
+    message(['Oups, impossible de charger les projets', 'VÃ©rifie ta connexion Internet, puis rÃ©essaie.']);
   });
 })();
 </script>
